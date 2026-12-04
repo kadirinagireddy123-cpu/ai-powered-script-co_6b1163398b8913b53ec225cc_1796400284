@@ -1,0 +1,227 @@
+[
+  {
+    "episode": 1,
+    "scene": 1,
+    "timeline_day": 1,
+    "location": "INT. MERIDIAN ARCHIVE OFFICE - MORNING",
+    "characters": ["Rahul", "Vikram"],
+    "dialogue": "RAHUL: The cipher ledger is missing three pages. VIKRAM: Then whoever took them is already inside our inner circle.",
+    "description": "Rahul examines an old leather-bound ledger under a desk lamp while Vikram locks the archive door. Rahul wears his heirloom silver pocket watch on a brass chain."
+  },
+  {
+    "episode": 1,
+    "scene": 2,
+    "timeline_day": 1,
+    "location": "INT. CAFE VERANDA, DELHI - AFTERNOON",
+    "characters": ["Rahul", "Maya"],
+    "dialogue": "RAHUL: Do you have contacts in Mumbai who could trace the courier? MAYA: I've never set foot in Mumbai in my entire life—I grew up in Pune and never left until last year.",
+    "description": "Rahul and Maya sit at a corner table reviewing travel manifests. Maya insists she has no familiarity with Mumbai at all."
+  },
+  {
+    "episode": 1,
+    "scene": 3,
+    "timeline_day": 1,
+    "location": "INT. VICTOR'S STUDY - EVENING",
+    "characters": ["Detective Mira", "Vikram"],
+    "dialogue": "DETECTIVE MIRA: Look at this burner phone taped under Victor's drawer. Tell no one—not Rahul, not Maya, nobody. VIKRAM: Understood. Strictly between us.",
+    "description": "Detective Mira pries a matte-black burner phone from beneath Victor's mahogany desk while Vikram stands watch by the window. Mira bags the phone as confidential evidence."
+  },
+  {
+    "episode": 1,
+    "scene": 4,
+    "timeline_day": 1,
+    "location": "EXT. OLD HARBOR WAREHOUSE - NIGHT",
+    "characters": ["Elena", "Victor"],
+    "dialogue": "ELENA: The buyer wants the decryption key before midnight. VICTOR: Tell them the Meridian vault won't open until tomorrow night's maintenance window.",
+    "description": "Elena and Victor argue beside stacked shipping containers under flickering sodium lamps. Victor hands Elena a sealed manila folder."
+  },
+  {
+    "episode": 1,
+    "scene": 5,
+    "timeline_day": 1,
+    "location": "INT. OLD HARBOR WAREHOUSE - NIGHT",
+    "characters": ["Rahul", "Victor"],
+    "dialogue": "RAHUL: Step away from the crate, Victor! VICTOR: You're too late, Rahul.",
+    "description": "During a brief scuffle inside the warehouse, Rahul's vintage silver pocket watch is knocked from his vest and smashed against the concrete floor. Its glass crystal shatters into pieces, and Rahul leaves the broken watch behind as he chases Victor."
+  },
+  {
+    "episode": 1,
+    "scene": 6,
+    "timeline_day": 1,
+    "location": "INT. POLICE PRECINCT - NIGHT",
+    "characters": ["Detective Mira", "Maya"],
+    "dialogue": "DETECTIVE MIRA: We found Victor's car abandoned near the docks. MAYA: Did you find anything else in his office? DETECTIVE MIRA: Nothing worth noting yet.",
+    "description": "Detective Mira logs the harbor incident report while Maya waits across the desk. Mira deliberately withholds any mention of the burner phone."
+  },
+  {
+    "episode": 1,
+    "scene": 7,
+    "timeline_day": 1,
+    "location": "INT. RAHUL'S APARTMENT - LATE NIGHT",
+    "characters": ["Rahul"],
+    "dialogue": "RAHUL: (to himself) Three missing pages, and Victor knew every security code.",
+    "description": "Rahul bandages a scrape on his hand and pins photographs of the Meridian archive onto a corkboard. His vest pocket hangs empty without his pocket watch."
+  },
+  {
+    "episode": 1,
+    "scene": 8,
+    "timeline_day": 1,
+    "location": "INT. INDIRA GANDHI AIRPORT TERMINAL - LATE NIGHT",
+    "characters": ["Vikram"],
+    "dialogue": "VIKRAM: (on phone) Boarding the overnight flight to London now. I'll land at dawn and meet the auditor.",
+    "description": "Vikram wheels his carry-on through the international departure gate and boards the 11:30 PM nonstop flight to London Heathrow."
+  },
+  {
+    "episode": 2,
+    "scene": 1,
+    "timeline_day": 2,
+    "location": "EXT. SECTOR 9 SUBSTATION - NIGHT",
+    "characters": ["Elena", "Maya"],
+    "dialogue": "ELENA: At exactly 9:00 PM tonight on Day 2, the Sector 9 power grid goes dark. MAYA: And the Meridian vault alarm drops with it.",
+    "description": "Streetlights across Sector 9 flicker out at 9:00 PM on Day 2, plunging the block into a total blackout as the vault alarm is triggered."
+  },
+  {
+    "episode": 2,
+    "scene": 2,
+    "timeline_day": 2,
+    "location": "INT. MERIDIAN HOTEL SUITE 402 - MORNING",
+    "characters": ["Elena", "Vikram"],
+    "dialogue": "ELENA: I'm locking the encrypted red flash drive inside the suite safe. Take the only key, Vikram. VIKRAM: I'll guard it with my life.",
+    "description": "Elena places the distinctive encrypted red flash drive into the steel hotel safe, locks it, and hands the sole physical key to Vikram."
+  },
+  {
+    "episode": 2,
+    "scene": 3,
+    "timeline_day": 2,
+    "location": "EXT. LONDON HEATHROW ARRIVALS - MORNING",
+    "characters": ["Vikram"],
+    "dialogue": "VIKRAM: (on phone) Just cleared customs in London. Heading straight to the forensic auditor's office in Canary Wharf.",
+    "description": "Vikram steps out of Heathrow Terminal 5 into overcast London morning rain, checking his watch as he hails a black cab."
+  },
+  {
+    "episode": 2,
+    "scene": 4,
+    "timeline_day": 2,
+    "location": "INT. VICTOR'S HIDEOUT - AFTERNOON",
+    "characters": ["Rahul", "Victor"],
+    "dialogue": "RAHUL: Don't play innocent, Victor. I know all about the matte-black burner phone Detective Mira pulled from your desk drawer! VICTOR: How could you possibly know about that?",
+    "description": "Rahul corners Victor in an abandoned print shop, confronting him with exact details of the confidential burner phone that only Detective Mira and Vikram knew about."
+  },
+  {
+    "episode": 2,
+    "scene": 5,
+    "timeline_day": 2,
+    "location": "INT. CAFE VERANDA, DELHI - MORNING",
+    "characters": ["Rahul", "Vikram"],
+    "dialogue": "VIKRAM: Here is the bank routing slip, Rahul. Read it before noon. RAHUL: Thanks for meeting me in person so early.",
+    "description": "Vikram sits across from Rahul in the Delhi cafe on the morning of Day 2, sliding a sealed brown envelope across the table."
+  },
+  {
+    "episode": 2,
+    "scene": 6,
+    "timeline_day": 3,
+    "location": "INT. POLICE PRECINCT - MORNING",
+    "characters": ["Detective Mira", "Maya"],
+    "dialogue": "DETECTIVE MIRA: Someone breached the Meridian vault during last night's outage. MAYA: Who had the floor plans?",
+    "description": "Detective Mira briefs Maya in front of a digital map of Sector 9, marking the vault entry point."
+  },
+  {
+    "episode": 2,
+    "scene": 7,
+    "timeline_day": 3,
+    "location": "EXT. BOTANICAL GARDENS - AFTERNOON",
+    "characters": ["Rahul", "Maya"],
+    "dialogue": "RAHUL: (glancing down) It's 3:15 PM—we're running late for the archive meeting. MAYA: Let's cut through the east gate.",
+    "description": "Rahul unbuttons his vest, pulls out his pristine, unbroken vintage silver pocket watch, checks the time smoothly, and slips it back into his pocket."
+  },
+  {
+    "episode": 2,
+    "scene": 8,
+    "timeline_day": 4,
+    "location": "INT. FORENSICS LAB - MORNING",
+    "characters": ["Detective Mira", "Rahul"],
+    "dialogue": "DETECTIVE MIRA: The forensics timestamp proves the Meridian vault break-in happened on Day 1, and the thieves used the Day 2 blackout to bypass the alarm.",
+    "description": "Detective Mira points to a lab printout that simultaneously dates the vault breach to Day 1 while attributing the alarm bypass to the Sector 9 blackout on Day 2."
+  },
+  {
+    "episode": 2,
+    "scene": 9,
+    "timeline_day": 4,
+    "location": "INT. MERIDIAN ARCHIVE OFFICE - NIGHT",
+    "characters": ["Elena", "Victor"],
+    "dialogue": "ELENA: The ledger pages are worthless without the decryption key. VICTOR: Then we intercept Rahul before he reaches the train station.",
+    "description": "Elena and Victor search the empty archive shelves with flashlights as rain lashes the windows."
+  },
+  {
+    "episode": 3,
+    "scene": 1,
+    "timeline_day": 5,
+    "location": "EXT. NEW DELHI TRAIN STATION PLATFORM 4 - MORNING",
+    "characters": ["Elena", "Rahul"],
+    "dialogue": "ELENA: Trade me the ledger pages for the decryption key. RAHUL: Show me the drive first.",
+    "description": "At the crowded train station, Elena reaches into her coat pocket and pulls out the exact encrypted red flash drive she had locked inside the Meridian Hotel safe, even though Vikram still holds the sole key and she never returned to the hotel."
+  },
+  {
+    "episode": 3,
+    "scene": 2,
+    "timeline_day": 5,
+    "location": "INT. TRAIN CARRIAGE - MORNING",
+    "characters": ["Rahul", "Maya"],
+    "dialogue": "MAYA: Did Elena hand over the drive? RAHUL: No, she bolted when railway security approached.",
+    "description": "Rahul and Maya board the departing express train, scanning the platform through the window."
+  },
+  {
+    "episode": 3,
+    "scene": 3,
+    "timeline_day": 5,
+    "location": "INT. POLICE PRECINCT - AFTERNOON",
+    "characters": ["Detective Mira", "Vikram"],
+    "dialogue": "DETECTIVE MIRA: The London auditor confirmed the offshore account belongs to Victor's shell company. VIKRAM: Then we have enough for a warrant.",
+    "description": "Detective Mira reviews the signed audit dossier on her desk while Vikram points to a sequence of wire transfers."
+  },
+  {
+    "episode": 3,
+    "scene": 4,
+    "timeline_day": 5,
+    "location": "INT. SAFEHOUSE BASEMENT - EVENING",
+    "characters": ["Detective Mira", "Maya"],
+    "dialogue": "MAYA: Back when I lived in Mumbai for three years during college, I used to walk past this exact courier agency's sister branch every day. DETECTIVE MIRA: That explains how you recognized the stamp.",
+    "description": "Maya traces a faded ink stamp on the shipping manifest, reminiscing about her three years living in Mumbai."
+  },
+  {
+    "episode": 3,
+    "scene": 5,
+    "timeline_day": 6,
+    "location": "EXT. MERIDIAN HOTEL LOBBY - MORNING",
+    "characters": ["Detective Mira", "Rahul", "Vikram"],
+    "dialogue": "DETECTIVE MIRA: Surveillance shows Victor entering the lobby twenty minutes ago. RAHUL: Let's corner him on the fourth floor.",
+    "description": "Detective Mira, Rahul, and Vikram coordinate outside the hotel elevators before heading upstairs."
+  },
+  {
+    "episode": 3,
+    "scene": 6,
+    "timeline_day": 6,
+    "location": "INT. MERIDIAN HOTEL SUITE 402 - MORNING",
+    "characters": ["Detective Mira", "Rahul", "Vikram", "Victor"],
+    "dialogue": "VICTOR: You're all chasing ghosts—the real cipher was never in the vault. DETECTIVE MIRA: Save it for the interrogation room, Victor.",
+    "description": "Detective Mira handcuffs Victor beside the hotel safe while Rahul recovers the missing ledger pages from Victor's briefcase."
+  },
+  {
+    "episode": 3,
+    "scene": 7,
+    "timeline_day": 6,
+    "location": "INT. POLICE PRECINCT - EVENING",
+    "characters": ["Detective Mira", "Maya", "Rahul"],
+    "dialogue": "DETECTIVE MIRA: With Victor in custody and the ledger recovered, the case is finally closing. MAYA: What about Elena?",
+    "description": "The team gathers around the evidence board as Detective Mira stamps the case file active for prosecution."
+  },
+  {
+    "episode": 3,
+    "scene": 8,
+    "timeline_day": 7,
+    "location": "EXT. CAFE VERANDA, DELHI - MORNING",
+    "characters": ["Rahul", "Maya", "Vikram"],
+    "dialogue": "RAHUL: One last mystery—who tipped Elena off at the station? VIKRAM: Whoever it was, they're still out there.",
+    "description": "Rahul, Maya, and Vikram share coffee at the sunlit veranda as an unmarked car slows down across the street, leaving the finale on a cliffhanger."
+  }
+]
