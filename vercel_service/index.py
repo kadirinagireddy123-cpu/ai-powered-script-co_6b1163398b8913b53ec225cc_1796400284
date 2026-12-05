@@ -1,5 +1,6 @@
 """Full-featured FastAPI entrypoint for Vercel matching the Streamlit Script Consistency Checker AI UI."""
 
+import io
 import json
 import os
 import re
@@ -7,7 +8,7 @@ from pathlib import Path
 from typing import Any, List, Literal, Optional
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import HTMLResponse
 from google import genai
 from google.genai import types
@@ -157,6 +158,113 @@ def upload_script(payload: Any) -> dict:
         raise HTTPException(status_code=400, detail="Script JSON must be a non-empty list of scenes.")
     ACTIVE_SCENES = items
     ACTIVE_SCRIPT_NAME = script_name
+    return {"status": "ok", "count": len(ACTIVE_SCENES), "script_name": ACTIVE_SCRIPT_NAME}
+
+
+def _parse_any_file_to_scenes(raw_bytes: bytes, filename: str) -> List[dict]:
+    ext = Path(filename).suffix.lower()
+    if ext == ".json":
+        parsed = json.loads(raw_bytes.decode("utf-8"))
+        items = parsed["scenes"] if isinstance(parsed, dict) and "scenes" in parsed else parsed
+        if not isinstance(items, list) or not items:
+            raise ValueError("Script JSON must be a non-empty list of scenes.")
+        return items
+
+    if ext == ".pdf":
+        from pypdf import PdfReader
+
+        reader = PdfReader(io.BytesIO(raw_bytes))
+        raw_text = "\n".join((page.extract_text() or "") for page in reader.pages)
+    elif ext == ".docx":
+        from docx import Document
+
+        doc = Document(io.BytesIO(raw_bytes))
+        parts = [p.text for p in doc.paragraphs if p.text.strip()]
+        for table in doc.tables:
+            for row in table.rows:
+                row_text = " | ".join(cell.text.strip() for cell in row.cells if cell.text.strip())
+                if row_text:
+                    parts.append(row_text)
+        raw_text = "\n".join(parts)
+    else:
+        raw_text = raw_bytes.decode("utf-8", errors="replace")
+
+    cleaned = raw_text.strip()
+    if not cleaned:
+        raise ValueError("Uploaded document contains no readable text.")
+
+    heading_re = re.compile(r"^(?:(?:INT\.|EXT\.|INT\./EXT\.|I/E\.)[^\n]*|SCENE\s+\d+[^\n]*)$", re.IGNORECASE | re.MULTILINE)
+    ep_re = re.compile(r"\bEPISODE\s+(\d+)\b", re.IGNORECASE)
+    day_re = re.compile(r"\bDAY\s+(\d+)\b", re.IGNORECASE)
+    speaker_re = re.compile(r"^([A-Z][A-Z0-9 ._-]{1,28}):\s*(.+)$")
+
+    matches = list(heading_re.finditer(cleaned))
+    chunks = []
+    if matches:
+        for i, m in enumerate(matches):
+            end = matches[i + 1].start() if i + 1 < len(matches) else len(cleaned)
+            heading = m.group(0).strip()
+            body = cleaned[m.end():end].strip() or heading
+            chunks.append((heading, body))
+    else:
+        paras = [p.strip() for p in re.split(r"\n\s*\n", cleaned) if p.strip()]
+        buf, buf_len, sec = [], 0, 1
+        for p in paras:
+            buf.append(p)
+            buf_len += len(p)
+            if buf_len >= 1200:
+                chunks.append((f"DOCUMENT SECTION {sec}", "\n".join(buf)))
+                sec += 1
+                buf, buf_len = [], 0
+        if buf:
+            chunks.append((f"DOCUMENT SECTION {sec}", "\n".join(buf)))
+
+    scenes: List[dict] = []
+    cur_ep, sc_num = 1, 0
+    for heading, body in chunks:
+        ep_m = ep_re.search(heading) or ep_re.search(body[:200])
+        if ep_m:
+            new_ep = max(1, int(ep_m.group(1)))
+            if new_ep != cur_ep:
+                cur_ep, sc_num = new_ep, 0
+        sc_num += 1
+        day_m = day_re.search(heading) or day_re.search(body[:200])
+        day = max(1, int(day_m.group(1))) if day_m else 1
+        chars, dlg, desc = [], [], []
+        for line in body.splitlines():
+            s = line.strip()
+            if not s:
+                continue
+            sp = speaker_re.match(s)
+            if sp:
+                cname = sp.group(1).strip().title()
+                if cname not in chars:
+                    chars.append(cname)
+                dlg.append(s)
+            else:
+                desc.append(s)
+        scenes.append({
+            "episode": cur_ep,
+            "scene": sc_num,
+            "timeline_day": day,
+            "location": heading[:200],
+            "characters": chars,
+            "dialogue": " ".join(dlg).strip(),
+            "description": " ".join(desc).strip() or body[:500].strip(),
+        })
+    return scenes
+
+
+@app.post("/api/upload-file")
+async def upload_script_file(file: UploadFile = File(...)) -> dict:
+    global ACTIVE_SCENES, ACTIVE_SCRIPT_NAME
+    try:
+        raw_bytes = await file.read()
+        items = _parse_any_file_to_scenes(raw_bytes, file.filename or "uploaded.txt")
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"Failed to parse file: {exc}") from exc
+    ACTIVE_SCENES = items
+    ACTIVE_SCRIPT_NAME = file.filename or "uploaded_script"
     return {"status": "ok", "count": len(ACTIVE_SCENES), "script_name": ACTIVE_SCRIPT_NAME}
 
 
@@ -480,8 +588,8 @@ def home() -> str:
       <h3>Settings & Script Upload</h3>
       <div class="glass-card">
         <div id="api-status-box" style="margin-bottom:14px;"></div>
-        <p style="margin-bottom:10px;font-weight:600;">Upload New Script (JSON)</p>
-        <input id="script-file" type="file" accept=".json" style="margin-bottom:12px;display:block;" />
+        <p style="margin-bottom:10px;font-weight:600;">Upload New Script (JSON, PDF, Word, TXT, or any text file)</p>
+        <input id="script-file" type="file" style="margin-bottom:12px;display:block;" />
         <button class="btn-primary" onclick="uploadScript()">Upload & Index Script</button>
         <button class="btn-secondary" style="margin-left:10px;" onclick="resetScript()">Reset to Sample Script</button>
         <div id="upload-status" style="margin-top:12px;"></div>
@@ -660,17 +768,18 @@ def home() -> str:
   async function uploadScript() {
     const f = document.getElementById('script-file').files[0];
     const st = document.getElementById('upload-status');
-    if (!f) { st.innerHTML = '<span style="color:#FBBF24;">Choose a .json file first.</span>'; return; }
+    if (!f) { st.innerHTML = '<span style="color:#FBBF24;">Choose a file first.</span>'; return; }
+    st.innerHTML = '<span style="color:#94A3B8;">Parsing and indexing uploaded file...</span>';
     try {
-      const parsed = JSON.parse(await f.text());
-      const payload = Array.isArray(parsed) ? { script_name: f.name, scenes: parsed } : { ...parsed, script_name: f.name };
-      const res = await fetch('/api/upload', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const form = new FormData();
+      form.append('file', f);
+      const res = await fetch('/api/upload-file', { method: 'POST', body: form });
       const data = await res.json();
       if (!res.ok) { st.innerHTML = `<span style="color:#F87171;">${data.detail}</span>`; return; }
       st.innerHTML = `<span style="color:#34D399;">Indexed ${data.count} scenes from ${data.script_name}.</span>`;
       loadInitialData();
     } catch (e) {
-      st.innerHTML = `<span style="color:#F87171;">Invalid JSON: ${e.message}</span>`;
+      st.innerHTML = `<span style="color:#F87171;">Upload failed: ${e.message}</span>`;
     }
   }
 

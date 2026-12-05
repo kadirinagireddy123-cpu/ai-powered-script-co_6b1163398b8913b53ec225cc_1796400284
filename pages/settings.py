@@ -23,19 +23,19 @@ if total_keys > 0:
 else:
     st.warning("`GEMINI_API_KEY` is missing or still set to placeholder. Add your key to `.env` before running queries.")
 
-st.markdown("### Upload New Script (JSON)")
+st.markdown("### Upload New Script (JSON, PDF, Word, TXT)")
 uploaded_file = st.file_uploader(
-    "Choose a script JSON file",
-    type=["json"],
-    help="Must be a JSON array of scene objects with episode, scene, timeline_day, location, characters, dialogue, and description.",
+    "Choose a script file (JSON, PDF, Word .docx, TXT, MD, Fountain)",
+    type=None,
+    help="Upload a script in JSON, PDF, Word (.docx), or plain text format.",
 )
 
 if uploaded_file is not None:
     try:
-        from rag_engine.indexer import load_and_validate_script
+        from rag_engine.document_parser import parse_uploaded_script
 
         raw_bytes = uploaded_file.getvalue()
-        validated_scenes = load_and_validate_script(raw_bytes)
+        validated_scenes = parse_uploaded_script(raw_bytes, uploaded_file.name)
         episodes = len({s.episode for s in validated_scenes})
         chars = len({c for s in validated_scenes for c in s.characters})
         st.info(

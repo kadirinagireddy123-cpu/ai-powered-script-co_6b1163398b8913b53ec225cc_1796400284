@@ -44,3 +44,39 @@ def test_parse_report_with_stray_prose_around_json():
     report = parse_and_validate_report(raw, "test")
     assert report.contradiction_found is False
     assert report.contradictions == []
+
+
+def test_parse_uploaded_txt_script():
+    from rag_engine.document_parser import parse_uploaded_script
+
+    txt = (
+        "EPISODE 1\n"
+        "INT. CAFE - DAY 1\n"
+        "Rahul sits at the table.\n"
+        "RAHUL: Where is the key?\n"
+        "MAYA: I left it in Delhi.\n\n"
+        "EXT. HARBOR - DAY 2\n"
+        "Maya unlocks the boat.\n"
+    ).encode("utf-8")
+    scenes = parse_uploaded_script(txt, "my_script.txt")
+    assert len(scenes) == 2
+    assert scenes[0].episode == 1
+    assert "Rahul" in scenes[0].characters
+    assert "Maya" in scenes[0].characters
+
+
+def test_parse_uploaded_docx_script():
+    import io
+    from docx import Document
+    from rag_engine.document_parser import parse_uploaded_script
+
+    doc = Document()
+    doc.add_paragraph("INT. OFFICE - DAY 1")
+    doc.add_paragraph("VIKRAM: The vault is open.")
+    buf = io.BytesIO()
+    doc.save(buf)
+
+    scenes = parse_uploaded_script(buf.getvalue(), "script.docx")
+    assert len(scenes) == 1
+    assert "Vikram" in scenes[0].characters
+
