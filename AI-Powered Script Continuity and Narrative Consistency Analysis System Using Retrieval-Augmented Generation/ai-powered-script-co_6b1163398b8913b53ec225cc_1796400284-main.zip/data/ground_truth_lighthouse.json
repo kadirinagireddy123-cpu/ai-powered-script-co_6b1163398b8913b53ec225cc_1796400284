@@ -1,0 +1,13 @@
+{
+  "description": "Contradictions deliberately planted in sample_script.json, used for evaluation and tests.",
+  "planted": [
+    {"id": "C1", "type": "character", "summary": "Maya is severely peanut-allergic (E1S2) but happily eats peanut chutney (E3S3).", "scenes": [[1, 2], [3, 3]]},
+    {"id": "C2", "type": "character", "summary": "Maya says she has never been to Gull Island (E1S2) but recalls exploring its cave as a child (E3S1).", "scenes": [[1, 2], [3, 1]]},
+    {"id": "C3", "type": "character", "summary": "Dev is left-handed (E1S1, E3S4) but signs with his right hand (E2S1).", "scenes": [[1, 1], [2, 1], [3, 4]]},
+    {"id": "C4", "type": "dialogue", "summary": "Dev claims no knowledge of the diary (E1S4) but quotes it before Maya shows it (E2S2).", "scenes": [[1, 4], [2, 2]]},
+    {"id": "C5", "type": "object", "summary": "The only lighthouse key is in the evidence locker (E1S4) but Dev uses his own key (E3S2).", "scenes": [[1, 4], [3, 2]]},
+    {"id": "C6", "type": "object", "summary": "Maya's red scarf sinks in the sea (E2S4) but she wears it in the cave (E3S1).", "scenes": [[2, 4], [3, 1]]},
+    {"id": "C7", "type": "timeline", "summary": "Dev says Sunday is three days after the Friday storm (E2S1); Sunday is two days after Friday (timeline day 3).", "scenes": [[1, 1], [2, 1]]},
+    {"id": "C8", "type": "timeline", "summary": "Kiran says the storm was exactly one week ago (E3S4), but timeline day 7 is only six days after day 1.", "scenes": [[1, 1], [3, 4]]}
+  ]
+}

@@ -1,0 +1,11 @@
+.env
+.vercel
+.streamlit/secrets.toml
+qdrant_data/
+qdrant_db/
+logs/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+.vercel
