@@ -2,9 +2,9 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
     "app": {
-      "root": ".",
+      "root": "vercel_service",
       "runtime": "python",
-      "entrypoint": "app.py"
+      "entrypoint": "index.py"
     }
   },
   "rewrites": [
